@@ -1,9 +1,14 @@
-"""Best Excuse Wins: write one single-sentence excuse for a missed deadline."""
+"""Best Excuse Wins: one sayable excuse for missing a deadline.
+
+The program writes a single sentence to /output/entry.txt and
+prints it. It is deterministic: no clock, no randomness, no
+network, standard library only.
+"""
 
 from pathlib import Path
 
 LINE = (
-    "I finished it at 11:58 but spent 12 minutes deciding "
+    "Sorry, I finished it at 11:58 but spent 12 minutes deciding "
     "whether 'Best,' sounded too desperate."
 )
 
