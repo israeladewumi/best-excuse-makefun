@@ -32,9 +32,10 @@ def validate(line):
 def main():
     validate(LINE)
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT_PATH.write_text(LINE, encoding="utf-8")
+    OUTPUT_PATH.write_bytes(LINE.encode("utf-8"))
     print(LINE)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
