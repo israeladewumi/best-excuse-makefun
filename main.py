@@ -13,8 +13,14 @@ OUTPUT_PATH = Path("/output/entry.txt")
 def validate(line):
     if not line.strip():
         raise ValueError("line must not be only whitespace")
-    if len(line) < 1 or len(line) > 140:
+    if line != line.strip():
+        raise ValueError("line must not carry padding whitespace")
+    if "\n" in line or "\r" in line:
+        raise ValueError("line must be a single line")
+    if not 1 <= len(line) <= 140:
         raise ValueError("line must be 1 to 140 characters")
+    if line.count(".") != 1 or not line.endswith("."):
+        raise ValueError("line must be a single sentence ending in a full stop")
     line.encode("utf-8")
 
 
